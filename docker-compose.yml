@@ -1,0 +1,19 @@
+services:
+  aging-adapter:
+    build: .
+    container_name: aging-adapter
+    env_file:
+      - .env.docker
+    # keep this so the service also works if .env.docker is edited later
+    environment:
+      REGISTRY_ENDPOINT: "http://mmvib-registry:9200"
+    ports:
+      - "9205:8000"        # host:container (your smoke test uses 9205)
+    networks:
+      - mmvib-net
+    restart: unless-stopped
+
+networks:
+  mmvib-net:
+    external: true
+

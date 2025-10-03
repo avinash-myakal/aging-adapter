@@ -1,0 +1,8 @@
+# File: requirements.txt
+# Why: minimal, pinned lightly; align with weather adapter stack.
+Flask>=2.3
+gunicorn>=21.2
+requests>=2.31
+boto3>=1.28
+numpy>=1.26
+
